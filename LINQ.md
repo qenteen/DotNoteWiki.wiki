@@ -1,38 +1,24 @@
-1. <a href="#common">Общая информация</a>
-2. <a href="#syntax">Виды синтаксиса Linq</a>
-3. <a href="#mechanics">Механики выполнения запросов</a>
-
-    <a href="#lazyExec">Отложенное выполнение</a>
-
-    <a href="#catchVars">Захват переменных в запросах</a>
-
-4. <a href="#combining">Комбинирование запросов</a>
-
-    <a href="#intoKeyword">Ключевое слово into</a>
-
-    <a href="#queryPacking">Упаковка запросов</a>
-
-    <a href="#subqueries">Подзапросы</a>
-
-    <a href="#letKeyword">Ключевое слово let</a>
-
-5. <a href="#commandDescr">Описание команд</a>
-
-    <a href="#filtering">Фильтрация (.Where, .Contains, .StartsWith, .EndsWith, .Any, All, SequenceEqual, .Take, .Skip, .TakeWhile, .SkipWhile, .Distinct)</a>
-
-    <a href="#projection">Проекция (.Select)</a>
-	
-    <a href="#ordering">Упорядочивание (.OrderBy, .ThenBy, .OrderByDescending, .ThenByDescending)</a>
-
-    <a href="#grouping">Группировка (.Group)</a>
-	
-    <a href="#aggregation">Аггрегация (.Count, .LongCount, .Min, .Max, .Sum, .Average, .Aggregate)</a>
-	
-    <a href="#sequenceCommands">Операции над множествами (.Concat, .Union, .Intersect, .Except, .First, .Last, .ElementAt, .Single, .DefaultIfEmpty)</a>
-	
-    <a href="#casting">Методы преобразования (.OfType, .Cast, .ToArray, ToList, .ToDictionary, .ToLookup)</a>
-	
-    <a href="#generation">Методы генерации (.Empty, .Range, .Repeat)</a>
+Раздел|Подраздел
+---|---
+<a href="#common">Общая информация</a>|
+<a href="#syntax">Виды синтаксиса Linq</a>|
+<a href="#mechanics">Механики выполнения запросов</a>|
+-|<a href="#lazyExec">Отложенное выполнение</a>
+-|<a href="#catchVars">Захват переменных в запросах</a>
+<a href="#combining">Комбинирование запросов</a>|
+-|<a href="#intoKeyword">Ключевое слово into</a>
+-|<a href="#queryPacking">Упаковка запросов</a>
+-|<a href="#subqueries">Подзапросы</a>
+-|<a href="#letKeyword">Ключевое слово let</a>
+<a href="#commandDescr">Описание команд</a>|
+-|<a href="#filtering">Фильтрация (.Where, .Contains, .StartsWith, .EndsWith, .Any, All, SequenceEqual, .Take, .Skip, .TakeWhile, .SkipWhile, .Distinct)</a>
+-|<a href="#projection">Проекция (.Select)</a>
+-|<a href="#ordering">Упорядочивание (.OrderBy, .ThenBy, .OrderByDescending, .ThenByDescending)</a>
+-|<a href="#grouping">Группировка (.Group)</a>
+-|<a href="#aggregation">Аггрегация (.Count, .LongCount, .Min, .Max, .Sum, .Average, .Aggregate)</a>
+-|<a href="#sequenceCommands">Операции над множествами (.Concat, .Union, .Intersect, .Except, .First, .Last, .ElementAt, .Single, .DefaultIfEmpty)</a>
+-|<a href="#casting">Методы преобразования (.OfType, .Cast, .ToArray, ToList, .ToDictionary, .ToLookup)</a>
+-|<a href="#generation">Методы генерации (.Empty, .Range, .Repeat)</a>
 
 
 
