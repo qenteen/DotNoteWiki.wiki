@@ -5,6 +5,7 @@
 <a href="#mechanics">Механики выполнения запросов</a>|
 -|<a href="#lazyExec">Отложенное выполнение</a>
 -|<a href="#catchVars">Захват переменных в запросах</a>
+-|<a href="#locandintdiff">Отличие локальных и интегрированных запросов</a>
 <a href="#combining">Комбинирование запросов</a>|
 -|<a href="#intoKeyword">Ключевое слово into</a>
 -|<a href="#queryPacking">Упаковка запросов</a>
@@ -19,7 +20,8 @@
 -|<a href="#sequenceCommands">Операции над множествами (.Concat, .Union, .Intersect, .Except, .First, .Last, .ElementAt, .Single, .DefaultIfEmpty)</a>
 -|<a href="#casting">Методы преобразования (.OfType, .Cast, .ToArray, ToList, .ToDictionary, .ToLookup)</a>
 -|<a href="#generation">Методы генерации (.Empty, .Range, .Repeat)</a>
-
+<a href="#examples">Примеры</a>|
+-|<a href="#innerjoincomm">Inner join-подобная операция</a>
 
 
 # <a name="common">Общая информация</a>
@@ -185,6 +187,17 @@ foreach (var vowel in vowels)
 ```c#
 string phrase = "String with no vowels";
 var r = string.Join(" ", phrase.Split().Select(s => Regex.Replace(s, "[aeoui]", "")));
+```
+
+### <a name="locandintdiff">Локальные и интерпретируемые запросы</a>
+Самое важное практическое отличие в том, что интерпретируемые запросы ограничены функционалом СУБД, в синтаксис которой они транслируются. Например, есть EF-таблица со списком людей и нужно выбрать всех, у кого имя соответствует некоторому шаблону. Просто написать через регулярное выражение не получится, потому что СУБД не знает регулярных выражений. По этой же причине нельзя внутри запроса к такой таблице использовать какие-то свои методы преобразования - потому что все это не сможет транслироваться в SQL-запрос.
+
+Такие задачи решаются в два шага - сначала пишется запрос, который может полностью транслироваться в SQL, а затем к нему применяется метод _**AsEnumerable()**_ и остаток вычислений уже производится локально. Кроме того, можно использовать методы ToArray или ToList для получения локальной последовательности, но AsEnumerable() может быть предпочтительнее из-за того, что он не приводит к немедленному вычислению результата
+```c#
+IEnumerable<guest> guests = _hotel.guest.AsEnumerable()
+    .Where(g => Regex.IsMatch(g.name, pattern);
+
+guests = ApplyBirthFilter(guests, birth);
 ```
 
 # <a name="combining">Комбинирование запросов</a>
@@ -642,3 +655,31 @@ SingleOrDefault в случае с пустой последовательнос
 > _В процессе_
 ### .Range, .Repeat
 > _В процессе_
+
+
+# ► <a name="examples">Примеры</a>
+### <a name="innerjoincomm">Inner join-подобная операция</a>
+Есть последовательность guests с информацией о гостях и hosting с их проживаниями. Они связаны по id гостя. Нужно выбрать для каждого гостя историю его проживаний. Первые два примера выбирают только проживания, последние два дополнены информацией о госте
+```c#
+var f1 = hosting.Where(h => guests.Any(g => g.id == h.guest_id));
+
+var q1 = from h in hosting
+         where guests.Any(g => g.id == h.guest_id)
+         select h;
+
+var f2 = guests.Select(g => 
+    new 
+    { 
+        guest = g, 
+        hostings = hosting.Where(h => h.guest_id == g.id) 
+    });
+
+var q2 = from g in guests
+         select new
+         {
+             guest = g,
+             hostings = from h in hosting
+                        where h.guest_id == g.id
+                        select h
+         };
+```
